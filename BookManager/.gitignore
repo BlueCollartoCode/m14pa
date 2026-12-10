@@ -36,3 +36,7 @@ build/
 
 ### Mac OS ###
 .DS_Store
+### Build output / runtime data ###
+*.class
+.idea/
+books.dat

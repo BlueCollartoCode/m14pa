@@ -2,6 +2,10 @@
 // D. Singletary
 // 11/20/24
 // Book controller component in MVC example
+//
+// Justin Cope
+// 12/10/26
+// Completed the TODOs: created the object I/O streams for serialization and deserialization
 
 package edu.cop3330c.bookmanager;
 
@@ -29,10 +33,9 @@ public class BookController {
     }
 
     public void saveBooksToFile(String fileName) {
-        // TODO: create an ObjectOutputStream named oos that nests
-        //       a FileOutputStream constructed from fileName
-        //       The streams must be created in a try-with-resources
-        try (...) {
+        // ObjectOutputStream wraps a FileOutputStream; both close automatically
+        try (ObjectOutputStream oos =
+                     new ObjectOutputStream(new FileOutputStream(fileName))) {
             oos.writeObject(books);
             view.showMessage("Books saved to file: " + fileName);
         } catch (IOException e) {
@@ -41,10 +44,9 @@ public class BookController {
     }
 
     public void loadBooksFromFile(String fileName) {
-        // TODO: create an ObjectInputStream named ois that nests
-        //       a FileInputStream constructed from fileName
-        //       The streams must be created in a try-with-resources
-        try (...) {
+        // ObjectInputStream wraps a FileInputStream; both close automatically
+        try (ObjectInputStream ois =
+                     new ObjectInputStream(new FileInputStream(fileName))) {
             books = (List<Book>) ois.readObject();
             view.showMessage("Books loaded from file: " + fileName);
         } catch (IOException | ClassNotFoundException e) {
